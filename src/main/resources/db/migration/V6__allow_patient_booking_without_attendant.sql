@@ -1,0 +1,1 @@
+ALTER TABLE consulta ALTER COLUMN atendente_id DROP NOT NULL;

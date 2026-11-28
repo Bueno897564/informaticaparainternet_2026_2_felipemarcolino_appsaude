@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atendimentos | Saúde+</title>
+    <link rel="stylesheet" href="../../recursos/css/style-global.css">
+    <link rel="stylesheet" href="../../recursos/css/dashboard-staff.css">
+    <link rel="stylesheet" href="../../recursos/css/week-calendar.css">
+    <link rel="stylesheet" href="atendimentos.css">
+</head>
+<body>
+<div class="dashboard">
+    <aside class="sidebar">
+        <div class="logo"><i class="fa-regular fa-heart"></i> Saúde<span>+</span></div>
+        <div class="who">
+            <strong id="sidebar-nome">Carregando...</strong>
+            <span id="sidebar-subtitulo"></span>
+        </div>
+        <nav>
+            <a href="atendimentos.html" class="ativo"><span class="dot"></span> Atendimentos</a>
+            <a href="../cadastro-medico/cadastro-medico.html"><span class="dot"></span> Cadastrar médico</a>
+            <a href="../configuracoes-atendente/configuracoes-atendente.html"><span class="dot"></span> Configurações</a>
+        </nav>
+        <hr class="divider">
+        <button class="logout" id="btn-logout">Sair da conta</button>
+    </aside>
+
+    <main class="dashboard-content">
+        <div class="topbar">
+
+            <div class="topbar-actions">
+
+                <a class="btn-primary" href="../cadastro-medico/cadastro-medico.html">
+                    <i class="fa-solid fa-user-doctor"></i> Cadastrar médico
+                </a>
+            </div>
+        </div>
+
+        <h1 class="page-title">Atendimentos</h1>
+        <p class="page-subtitle">Todas as consultas do hospital na data selecionada.</p>
+
+        <section class="panel card-filters">
+            <div class="campo campo-calendario">
+                <label id="rotulo-filtro-data">Data</label>
+                <input type="hidden" id="filtro-data" aria-labelledby="rotulo-filtro-data">
+                <div class="week-calendar" aria-label="Escolha a data da agenda">
+                    <div class="week-calendar__toolbar">
+                        <button class="week-calendar__nav" id="calendario-anterior" type="button" aria-label="Semana anterior">
+                            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                        </button>
+                        <h2 class="week-calendar__month" id="calendario-mes" aria-live="polite"></h2>
+                        <div class="week-calendar__actions">
+                            <button class="week-calendar__nav" id="calendario-proximo" type="button" aria-label="Próxima semana">
+                                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                            </button>
+                            <button class="week-calendar__today" id="calendario-hoje" type="button">Hoje</button>
+                        </div>
+                    </div>
+                    <div class="week-calendar__days" id="calendario-dias" role="group" aria-label="Dias da semana"></div>
+                </div>
+            </div>
+            <div class="campo">
+                <label for="filtro-paciente">Buscar paciente</label>
+                <input type="text" id="filtro-paciente" placeholder="Nome do paciente">
+            </div>
+            <div class="campo">
+                <label for="filtro-situacao">Situação</label>
+                <select id="filtro-situacao">
+                    <option value="">Todas</option>
+
+                    <option value="CONFIRMADA">Confirmado</option>
+                    <option value="REALIZADA">Finalizado</option>
+                    <option value="CANCELADA">Cancelado</option>
+                </select>
+            </div>
+        </section>
+
+        <section class="stats-row">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-regular fa-calendar"></i></div>
+                <p class="stat-valor" id="stat-total">–</p>
+                <p class="stat-label">consultas no dia</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-check"></i></div>
+                <p class="stat-valor" id="stat-confirmadas">–</p>
+                <p class="stat-label">confirmadas</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-regular fa-clock"></i></div>
+                <p class="stat-valor" id="stat-proximo">–</p>
+                <p class="stat-label">próximo horário</p>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-header">
+                <h2 id="titulo-agenda">Agenda</h2>
+                <button class="link" id="btn-exportar">Exportar lista</button>
+            </div>
+            <div class="rows" id="lista-atendimentos">
+                <div class="estado">Carregando atendimentos...</div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script type="module" src="atendimentos.js"></script>
+</body>
+</html>

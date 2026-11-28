@@ -1,0 +1,239 @@
+/* ===== Campos (mesmo padrão do agendar-consulta) ===== */
+.campo-linha {
+    display: flex;
+    gap: 12px;
+}
+
+.campo-linha .campo {
+    flex: 1;
+    min-width: 0;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.campo select,
+.campo input {
+    padding: 8px 12px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 11px;
+    color: var(--primary-text);
+    background: var(--white);
+}
+
+.campo input::placeholder {
+    color: var(--secondary-text);
+}
+
+/* seta customizada dos selects (igual ao Figma) */
+.campo select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    padding-right: 28px;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%239ca3af' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+}
+
+/* ===== Filtros ===== */
+form.campo-linha.filtros {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: flex-end;
+    gap: 12px;
+    width: 100%;
+}
+
+form.campo-linha.filtros .campo {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    margin-bottom: 0;
+}
+
+/* a busca é ~2x mais larga que os selects */
+form.campo-linha.filtros .campo.campo-busca {
+    flex: 2 1 0;
+}
+
+.filtros select,
+.filtros input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.input-icone {
+    position: relative;
+}
+
+.input-icone i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 10px;
+    color: var(--secondary-text);
+    pointer-events: none;
+}
+
+.input-icone input {
+    width: 100%;
+    padding-left: 30px;
+}
+
+/* ===== Topo da lista ===== */
+.lista-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.lista-topo h2 {
+    font-size: 12px;
+    font-weight: var(--font-weight-semibold);
+    color: var(--primary-text);
+    margin: 0;
+}
+
+.link-baixar {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: var(--font-weight-semibold);
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.link-baixar:hover {
+    text-decoration: underline;
+}
+
+/* ===== Lista de consultas ===== */
+.lista-consultas {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.consulta-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 14px 8px 12px;
+    background: #fff;
+    border: 1px solid var(--cor-borda);
+    border-left: 4px solid var(--cor-borda);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s ease;
+}
+
+.consulta-item:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--sombra-md);
+}
+
+/* cor da barra lateral por situação */
+.consulta-item.status-concluida {
+    border-left-color: var(--cor-sucesso);
+}
+
+.consulta-item.status-neutra {
+    border-left-color: #cbd5e1;
+}
+
+.consulta-item.status-cancelada {
+    border-left-color: var(--cor-erro);
+}
+
+.consulta-hora {
+    min-width: 40px;
+    font-size: 13px;
+    font-weight: var(--font-weight-bold, 700);
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+.consulta-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+}
+
+.consulta-info strong {
+    font-size: 11px;
+    font-weight: var(--font-weight-semibold);
+    color: var(--primary-text);
+}
+
+.consulta-info span {
+    font-size: 9px;
+    color: var(--secondary-text);
+}
+
+/* ===== Tags de situação (largura fixa para alinhar a coluna) ===== */
+.tag-status {
+    display: inline-block;
+    min-width: 48px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 8px;
+    font-weight: var(--font-weight-semibold);
+    text-align: center;
+    white-space: nowrap;
+}
+
+.tag-concluida {
+    background: #dcf5e6;
+    color: #15803d;
+}
+
+.tag-neutra {
+    background: #e5e7eb;
+    color: #4b5563;
+}
+
+.tag-cancelada {
+    background: #fde2e2;
+    color: #b91c1c;
+}
+
+.seta {
+    width: 12px;
+    text-align: center;
+    font-size: 10px;
+    color: var(--muted);
+    flex-shrink: 0;
+}
+
+/* ===== Responsivo ===== */
+@media (max-width: 720px) {
+    form.campo-linha.filtros {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .consulta-item {
+        flex-wrap: wrap;
+        gap: 8px 12px;
+    }
+}
